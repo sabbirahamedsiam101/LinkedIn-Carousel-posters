@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Patterns Masterclass - Sabbir Ahamed</title>
+    <!-- Your Requested Links -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-black: #000000;
+            --accent-purple: #8b5cf6;
+            --gradient: linear-gradient(90deg, #8b5cf6 0%, #ffffff 100%);
+            --text-white: #ffffff;
+            --text-gray: #a1a1aa;
+            --slide-w: 500px;
+            --slide-h: 650px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #0a0a0a;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: var(--text-white);
+        }
+
+        /* Carousel Container */
+        .carousel-box {
+            width: var(--slide-w);
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.2);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Slide Design */
+        .slide {
+            min-width: var(--slide-w);
+            height: var(--slide-h);
+            background-color: var(--bg-black);
+            position: relative;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* UI Elements from Ref */
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .logo { font-weight: 900; font-size: 14px; letter-spacing: 1px; }
+        .page-tag { background: rgba(255,255,255,0.1); padding: 4px 12px; border-radius: 20px; font-size: 10px; border: 1px solid rgba(255,255,255,0.2); }
+        
+        .progress-bar { width: 100%; height: 4px; background: #333; margin-bottom: 60px; position: relative; border-radius: 2px; }
+        .progress-fill { position: absolute; height: 100%; background: var(--gradient); border-radius: 2px; transition: width 0.3s; }
+
+        .star-icon { position: absolute; right: 40px; top: 120px; width: 60px; height: 60px; background: var(--accent-purple); clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); filter: blur(1px); opacity: 0.8; }
+
+        /* Typography */
+        .title-pre { font-size: 3.5rem; font-weight: 400; line-height: 1; }
+        .title-main { font-size: 4.8rem; font-weight: 900; line-height: 0.9; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 40px; }
+        
+        h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 20px; line-height: 1.1; }
+        .slide-num { font-size: 4rem; font-weight: 900; color: var(--text-white); margin-bottom: 10px; }
+        
+        p { font-size: 1.1rem; line-height: 1.6; color: var(--text-gray); margin-bottom: 15px; }
+        .highlight-line { width: 40px; height: 4px; background: var(--accent-purple); margin-bottom: 15px; }
+
+        .footer { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; }
+        .footer-text { font-size: 12px; max-width: 70%; line-height: 1.4; color: var(--text-gray); }
+        .circle-arrow { width: 50px; height: 50px; border: 2px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+
+        /* Controls */
+        .controls { margin-top: 30px; display: flex; gap: 15px; }
+        button { padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; transition: 0.3s; }
+        .btn-move { background: #1a1a1a; color: white; border: 1px solid #333; }
+        .btn-dl { background: var(--accent-purple); color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="carousel-box">
+        <div class="carousel-track" id="track">
+            
+            <!-- SLIDE 1: COVER -->
+            <div class="slide">
+                <div class="header">
+                    <div class="logo">SABBIR AHAMED</div>
+                    <div class="page-tag">DESIGN PATTERNS</div>
+                    <div class="logo">01/10</div>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 10%;"></div></div>
+                <div class="star-icon"></div>
+                <div class="content">
+                    <div class="title-pre">The Power of</div>
+                    <div class="title-main">Design<br>Patterns</div>
+                </div>
+                <div class="footer">
+                    <div class="footer-text">Reusable solutions to common software design problems that help build cleaner and maintainable systems.</div>
+                    <div class="circle-arrow">→</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: TYPES -->
+            <div class="slide">
+                <div class="header"><div class="logo">SABBIR AHAMED</div><div class="logo">02/10</div></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 20%;"></div></div>
+                <div class="content">
+                    <div class="slide-num">02</div>
+                    <div class="highlight-line"></div>
+                    <h2>CORE TYPES</h2>
+                    <p><strong>1. Creational:</strong> Object instantiation.</p>
+                    <p><strong>2. Structural:</strong> Class/Object composition.</p>
+                    <p><strong>3. Behavioral:</strong> Object communication.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: CREATIONAL -->
+            <div class="slide">
+                <div class="header"><div class="logo">SABBIR AHAMED</div><div class="logo">03/10</div></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 30%;"></div></div>
+                <div class="content">
+                    <div class="slide-num">03</div>
+                    <h2>CREATIONAL</h2>
+                    <p>Control how objects are created to increase flexibility.</p>
+                    <p>• <strong>Singleton:</strong> Single instance globally.</p>
+                    <p>• <strong>Factory:</strong> Delegate creation logic.</p>
+                    <p>• <strong>Builder:</strong> Step-by-step construction.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: STRUCTURAL -->
+            <div class="slide">
+                <div class="header"><div class="logo">SABBIR AHAMED</div><div class="logo">04/10</div></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 40%;"></div></div>
+                <div class="content">
+                    <div class="slide-num">04</div>
+                    <h2>STRUCTURAL</h2>
+                    <p>Simplify relationships between components.</p>
+                    <p>• <strong>Adapter:</strong> Connect incompatible interfaces.</p>
+                    <p>• <strong>Facade:</strong> Simplified API for complex systems.</p>
+                    <p>• <strong>Proxy:</strong> Control access to an object.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: BEHAVIORAL -->
+            <div class="slide">
+                <div class="header"><div class="logo">SABBIR AHAMED</div><div class="logo">05/10</div></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 50%;"></div></div>
+                <div class="content">
+                    <div class="slide-num">05</div>
+                    <h2>BEHAVIORAL</h2>
+                    <p>Define how objects communicate and interact.</p>
+                    <p>• <strong>Observer:</strong> Notify multiple objects of changes.</p>
+                    <p>• <strong>Strategy:</strong> Switch algorithms at runtime.</p>
+                    <p>• <strong>Command:</strong> Encapsulate requests as objects.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: PRINCIPLES -->
+            <div class="slide">
+                <div class="header"><div class="logo">SABBIR AHAMED</div><div class="logo">06/10</div></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 60%;"></div></div>
+                <div class="content">
+                    <div class="slide-num">06</div>
+                    <h2>KEY PRINCIPLES</h2>
+                    <p>• <strong>DRY:</strong> Don't Repeat Yourself.</p>
+                    <p>• <strong>KISS:</strong> Keep It Simple, Stupid.</p>
+                    <p>• <strong>YAGNI:</strong> You Ain't Gonna Need It.</p>
+                    <p>• <strong>SOLID:</strong> The 5 pillars of design.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: ARCHITECTURE -->
+            <div class="slide">
+                <div class="header"><div class="logo">SABBIR AHAMED</div><div class="logo">07/10</div></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 70%;"></div></div>
+                <div class="content">
+                    <div class="slide-num">07</div>
+                    <h2>ENTERPRISE</h2>
+                    <p>Advanced concepts for scalable systems.</p>
+                    <p>• <strong>Dependency Injection</strong></p>
+                    <p>• <strong>Event-Driven Architecture</strong></p>
+                    <p>• <strong>CQRS Pattern</strong></p>
+                    <p>• <strong>Repository Pattern</strong></p>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: MVC -->
+            <div class="slide">
+                <div class="header"><div class="logo">SABBIR AHAMED</div><div class="logo">08/10</div></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
+                <div class="content">
+                    <div class="slide-num">08</div>
+                    <h2>MVC PATTERN</h2>
+                    <p><strong>Model:</strong> Data logic.</p>
+                    <p><strong>View:</strong> UI/Presentation.</p>
+                    <p><strong>Controller:</strong> Application logic.</p>
+                    <p>The standard for modern web applications.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: WHY USE THEM? -->
+            <div class="slide">
+                <div class="header"><div class="logo">SABBIR AHAMED</div><div class="logo">09/10</div></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+                <div class="content">
+                    <div class="slide-num">09</div>
+                    <h2>BENEFITS</h2>
+                    <p>• Improved code readability.</p>
+                    <p>• Reduced development time.</p>
+                    <p>• Proven solutions to recurring bugs.</p>
+                    <p>• Shared language for developers.</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: THANK YOU -->
+            <div class="slide">
+                <div class="header"><div class="logo">SABBIR AHAMED</div><div class="logo">10/10</div></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                <div class="content">
+                    <div class="title-main">Thank<br>You</div>
+                    <p>Follow for more system design insights!</p>
+                </div>
+                <div class="footer"><div class="logo">@sabbirahamed</div></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-move" onclick="move(-1)">Previous</button>
+        <button class="btn-dl" id="dlBtn" onclick="downloadAll()">Download 10 HQ Slides (PDF)</button>
+        <button class="btn-move" onclick="move(1)">Next</button>
+    </div>
+
+    <script>
+        let currentIdx = 0;
+        const track = document.getElementById('track');
+
+        function move(dir) {
+            currentIdx = (currentIdx + dir + 10) % 10;
+            track.style.transform = `translateX(-${currentIdx * 500}px)`;
+        }
+
+        async function downloadAll() {
+            const btn = document.getElementById('dlBtn');
+            if (typeof window.jspdf === 'undefined' || typeof window.html2canvas === 'undefined') {
+                alert("Libraries are loading..."); return;
+            }
+
+            btn.innerText = "Generating PDF...";
+            btn.disabled = true;
+
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('p', 'mm', [500, 650]); // Custom size to match aspect ratio
+            const slides = document.querySelectorAll('.slide');
+
+            try {
+                for (let i = 0; i < slides.length; i++) {
+                    const canvas = await html2canvas(slides[i], { scale: 3, useCORS: true });
+                    const imgData = canvas.toDataURL('image/jpeg', 0.95);
+                    if (i > 0) pdf.addPage();
+                    pdf.addImage(imgData, 'JPEG', 0, 0, 500, 650);
+                }
+                pdf.save('Design_Patterns_Sabbir_Ahamed.pdf');
+            } catch (e) {
+                console.error(e);
+            } finally {
+                btn.innerText = "Download 10 HQ Slides (PDF)";
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

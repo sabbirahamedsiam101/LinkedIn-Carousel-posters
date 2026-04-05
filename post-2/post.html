@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next.js vs React - Sabbir Ahamed</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --accent-orange: #ff8a3d; /* Matching the reference image */
+            --text-white: #ffffff;
+            --text-muted: #bcbcbc;
+            /* A4 Ratio 1:1.414 */
+            --page-width: 500px;
+            --page-height: 707px; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #000;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+            color: var(--text-white);
+        }
+
+        /* Carousel Layout */
+        .carousel-wrapper {
+            width: var(--page-width);
+            overflow: hidden;
+            border: 1px solid #333;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Slide Design - Styled like the Reference Image */
+        .slide {
+            min-width: var(--page-width);
+            height: var(--page-height);
+            background-color: var(--bg-dark);
+            position: relative;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Design Elements */
+        .paper-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .dashed-line {
+            position: absolute;
+            top: 15%; right: -10%;
+            width: 100%; height: 50%;
+            border: 3px dashed rgba(255,255,255,0.2);
+            border-radius: 50%;
+            z-index: 1;
+            transform: rotate(-15deg);
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+
+        .content {
+            margin-top: auto;
+            margin-bottom: auto;
+            z-index: 10;
+        }
+
+        /* Typography */
+        .title-main { font-size: 3.8rem; font-weight: 900; line-height: 0.9; text-transform: uppercase; margin-bottom: 15px; }
+        .highlight-box { background-color: var(--accent-orange); color: #000; padding: 5px 15px; display: inline-block; margin-top: 5px; }
+        
+        h2 { font-size: 2.2rem; font-weight: 900; margin-bottom: 20px; color: var(--accent-orange); text-transform: uppercase; }
+        p { font-size: 1.1rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 12px; }
+        strong { color: var(--text-white); }
+
+        .footer-brand {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 11px;
+            color: var(--accent-orange);
+            z-index: 10;
+        }
+
+        /* Controls */
+        .controls { margin-top: 30px; display: flex; gap: 15px; }
+        button { padding: 12px 24px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .btn-nav { background: #333; color: white; }
+        .btn-dl { background: var(--accent-orange); color: black; }
+        button:active { transform: scale(0.95); }
+
+    </style>
+</head>
+<body>
+
+    <div class="carousel-wrapper">
+        <div class="carousel-inner" id="carousel">
+            
+            <!-- SLIDE 1: COVER -->
+            <div class="slide">
+                <div class="paper-overlay"></div>
+                <div class="dashed-line"></div>
+                <div class="top-nav">
+                    <div>Sabbir<br>Ahamed</div>
+                    <div>Read More<br>Page 01/10</div>
+                </div>
+                <div class="content">
+                    <div class="title-main">NEXT.JS<br>VS<br><span>REACT</span></div>
+                    <div class="highlight-box"><span style="font-weight: 900; font-size: 2rem;">IMPACT?</span></div>
+                </div>
+                <div class="footer-brand">
+                    <div>@sabbirahamed</div>
+                    <div>Save This Post 🔖</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: REACT INTRO -->
+            <div class="slide">
+                <div class="top-nav">
+                    <div>Sabbir Ahamed</div>
+                    <div>Page 02/10</div>
+                </div>
+                <div class="content">
+                    <h2>THE LIBRARY</h2>
+                    <p><strong>React</strong> is an open-source JS library built by Meta for creating web UIs.</p>
+                    <p>It focuses strictly on the <strong>UI layer</strong> and uses Client-Side Rendering (CSR) by default.</p>
+                </div>
+                <div class="footer-brand"><div>@sabbirahamed</div></div>
+            </div>
+
+            <!-- SLIDE 3: REACT FEATURES -->
+            <div class="slide">
+                <div class="top-nav">
+                    <div>Sabbir Ahamed</div>
+                    <div>Page 03/10</div>
+                </div>
+                <div class="content">
+                    <h2>CORE FEATURES</h2>
+                    <p><strong>JSX:</strong> Combines HTML & JS for easier, readable code development.</p>
+                    <p><strong>Virtual DOM:</strong> Only updates changed parts of the real DOM, boosting performance.</p>
+                    <p><strong>One-Way Data:</strong> Data flows Parent → Child for predictable states.</p>
+                </div>
+                <div class="footer-brand"><div>@sabbirahamed</div></div>
+            </div>
+
+            <!-- SLIDE 4: NEXT.JS INTRO -->
+            <div class="slide">
+                <div class="top-nav">
+                    <div>Sabbir Ahamed</div>
+                    <div>Page 04/10</div>
+                </div>
+                <div class="content">
+                    <h2>THE FRAMEWORK</h2>
+                    <p><strong>Next.js</strong> is a framework built on top of React by Vercel.</p>
+                    <p>It provides a <strong>production-ready</strong> architecture with zero configuration required.</p>
+                </div>
+                <div class="footer-brand"><div>@sabbirahamed</div></div>
+            </div>
+
+            <!-- SLIDE 5: RENDERING -->
+            <div class="slide">
+                <div class="top-nav">
+                    <div>Sabbir Ahamed</div>
+                    <div>Page 05/10</div>
+                </div>
+                <div class="content">
+                    <h2>RENDERING POWER</h2>
+                    <p>React is <strong>Client-Side</strong> only out of the box.</p>
+                    <p>Next.js adds <strong>SSR</strong> (Server-Side Rendering) and <strong>SSG</strong> (Static Site Generation).</p>
+                    <p>Result? <strong>Better SEO</strong> and faster initial loads.</p>
+                </div>
+                <div class="footer-brand"><div>@sabbirahamed</div></div>
+            </div>
+
+            <!-- SLIDE 6: ROUTING -->
+            <div class="slide">
+                <div class="top-nav">
+                    <div>Sabbir Ahamed</div>
+                    <div>Page 06/10</div>
+                </div>
+                <div class="content">
+                    <h2>ROUTING</h2>
+                    <p><strong>React:</strong> Requires libraries like <i>React Router</i> to manage pages.</p>
+                    <p><strong>Next.js:</strong> Features <strong>File-Based Routing</strong>. Every file in the pages directory is a route.</p>
+                </div>
+                <div class="footer-brand"><div>@sabbirahamed</div></div>
+            </div>
+
+            <!-- SLIDE 7: PERFORMANCE -->
+            <div class="slide">
+                <div class="top-nav">
+                    <div>Sabbir Ahamed</div>
+                    <div>Page 07/10</div>
+                </div>
+                <div class="content">
+                    <h2>NEXT.JS SPEED</h2>
+                    <p><strong>Hot Code Reloading:</strong> Instant real-time updates when code changes.</p>
+                    <p><strong>Code Splitting:</strong> Loads only the JS needed for the current page.</p>
+                </div>
+                <div class="footer-brand"><div>@sabbirahamed</div></div>
+            </div>
+
+            <!-- SLIDE 8: REACT LIMITS -->
+            <div class="slide">
+                <div class="top-nav">
+                    <div>Sabbir Ahamed</div>
+                    <div>Page 08/10</div>
+                </div>
+                <div class="content">
+                    <h2>REACT HURDLES</h2>
+                    <p>• <strong>SEO Complexity:</strong> Harder for search engines to index CSR apps.</p>
+                    <p>• <strong>Updates:</strong> Constant rapid updates require frequent relearning.</p>
+                    <p>• <strong>JSX:</strong> Can be confusing for beginners starting out.</p>
+                </div>
+                <div class="footer-brand"><div>@sabbirahamed</div></div>
+            </div>
+
+            <!-- SLIDE 9: SUMMARY -->
+            <div class="slide">
+                <div class="top-nav">
+                    <div>Sabbir Ahamed</div>
+                    <div>Page 09/10</div>
+                </div>
+                <div class="content">
+                    <h2>THE COMPARISON</h2>
+                    <p><strong>React:</strong> Flexible UI library. High manual setup. Best for simple SPAs.</p>
+                    <p><strong>Next.js:</strong> Opinionated framework. Built-in SEO & APIs. Best for production apps.</p>
+                </div>
+                <div class="footer-brand"><div>@sabbirahamed</div></div>
+            </div>
+
+            <!-- SLIDE 10: CONCLUSION -->
+            <div class="slide">
+                <div class="top-nav">
+                    <div>Sabbir Ahamed</div>
+                    <div>Page 10/10</div>
+                </div>
+                <div class="content">
+                    <h2>CHOOSE IMPACT</h2>
+                    <p>Start with <strong>React</strong> to learn the fundamentals of component logic.</p>
+                    <p>Switch to <strong>Next.js</strong> when you need performance, SEO, and full-stack features.</p>
+                </div>
+                <div class="footer-brand"><div>@sabbirahamed</div></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn-nav" onclick="move(-1)">Previous</button>
+        <button class="btn-dl" id="dlBtn" onclick="exportPDF()">Download All Slides (PDF)</button>
+        <button class="btn-nav" onclick="move(1)">Next</button>
+    </div>
+
+    <script>
+        let idx = 0;
+        const total = 10;
+        const carousel = document.getElementById('carousel');
+
+        function move(dir) {
+            idx = (idx + dir + total) % total;
+            carousel.style.transform = `translateX(-${idx * 500}px)`;
+        }
+
+        async function exportPDF() {
+            const btn = document.getElementById('dlBtn');
+            btn.innerText = "Generating PDF...";
+            btn.disabled = true;
+
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const slides = document.querySelectorAll('.slide');
+
+            for (let i = 0; i < slides.length; i++) {
+                const canvas = await html2canvas(slides[i], { scale: 3 });
+                const imgData = canvas.toDataURL('image/jpeg', 0.95);
+                
+                if (i > 0) pdf.addPage();
+                // A4 dimensions in mm: 210 x 297
+                pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+            }
+
+            pdf.save('NextJS_vs_React_Sabbir_Ahamed.pdf');
+            btn.innerText = "Download All Slides (PDF)";
+            btn.disabled = false;
+        }
+    </script>
+    
+</body>
+</html>
